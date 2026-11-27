@@ -1,0 +1,30 @@
+{
+  "raw_rows": 119390,
+  "raw_cols": 32,
+  "cleaning_actions": {
+    "children_imputed_zero": 4,
+    "country_imputed_unknown": 488,
+    "agent_structural_nulls_preserved": 16340,
+    "company_structural_nulls_preserved": 112593,
+    "meal_undefined_to_sc": 1169,
+    "zero_guest_rows_removed": 180,
+    "negative_adr_rows_removed": 1,
+    "total_invalid_rows_removed": 181,
+    "exact_duplicate_profiles_retained_rows": 40141,
+    "exact_duplicate_extra_rows_in_cleaned": 31980
+  },
+  "cleaned_rows": 119209,
+  "cleaned_cols": 32,
+  "transformed_rows": 119209,
+  "transformed_cols": 57,
+  "validation": {
+    "cleaned_nulls_children": 0,
+    "cleaned_nulls_country": 0,
+    "cleaned_min_adr": 0.0,
+    "cleaned_min_total_guests": 1,
+    "total_estimated_booking_value": 42714213.15,
+    "total_realized_revenue": 25986976.03,
+    "total_lost_revenue_canceled": 16727237.12,
+    "reconciliation_diff": 0.0
+  }
+}
