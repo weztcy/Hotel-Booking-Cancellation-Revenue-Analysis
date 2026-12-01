@@ -74,7 +74,7 @@ The project follows the standardized 10-stage Data Analytics workflow, with ever
 
 ## Data Cleaning
 
-Data cleaning follows a minimal destructive intervention policy implemented in `script/02_clean_and_transform.py`, preserving the raw CSV intact while removing only physically or accounting-invalid records and resolving non-structural missingness. Exact duplicate rows across all 32 columns (31,980 extra rows involving 40,141 cleaned records) were intentionally retained after profiling confirmed they represent multi-room group and offline agency blocks rather than ingestion errors.
+Data cleaning follows a minimal destructive intervention policy implemented in `scripts/02_clean_and_transform.py`, preserving the raw CSV intact while removing only physically or accounting-invalid records and resolving non-structural missingness. Exact duplicate rows across all 32 columns (31,980 extra rows involving 40,141 cleaned records) were intentionally retained after profiling confirmed they represent multi-room group and offline agency blocks rather than ingestion errors.
 
 | Issue Identified | Affected Records | Cleaning Action | Impact / Validation |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Data cleaning follows a minimal destructive intervention policy implemented in `
 
 ## Data Transformation & Preparation
 
-Feature engineering in `script/02_clean_and_transform.py` expands the 32 cleaned columns into 57 analytical columns (`dataset/hotel_bookings_transformed.csv`) while maintaining exact financial reconciliation (`gross_potential_revenue - (realized_revenue + lost_revenue_canceled) = €0.0000`).
+Feature engineering in `scripts/02_clean_and_transform.py` expands the 32 cleaned columns into 57 analytical columns (`dataset/hotel_bookings_transformed.csv`) while maintaining exact financial reconciliation (`gross_potential_revenue - (realized_revenue + lost_revenue_canceled) = €0.0000`).
 
 | Feature Group | Engineered Columns | Logic / Definition | Analytical Purpose |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Feature engineering in `script/02_clean_and_transform.py` expands the 32 cleaned
 
 ## Statistical Analysis
 
-Because the large sample size ($n = 119,209$) yields extremely small p-values ($p < 0.0001$) across almost all comparisons, statistical evaluation in `script/03_run_analysis.py` emphasizes effect sizes—**Cramér's V** from Chi-Square contingency tables and **Spearman's $\rho$** alongside **Mann-Whitney U** tests for continuous variables—while explicitly separating statistical association from causal claims.
+Because the large sample size ($n = 119,209$) yields extremely small p-values ($p < 0.0001$) across almost all comparisons, statistical evaluation in `scripts/03_run_analysis.py` emphasizes effect sizes—**Cramér's V** from Chi-Square contingency tables and **Spearman's $\rho$** alongside **Mann-Whitney U** tests for continuous variables—while explicitly separating statistical association from causal claims.
 
 | Factor / Variable | Test Applied | Statistic / Effect Size | P-Value | Interpretation |
 |---|---|---|---|---|
@@ -314,17 +314,17 @@ The executive presentation summarizes the full analytical lifecycle—from busin
 
 All data profiling, cleaning, feature transformation, statistical testing, and interactive dashboard services can be reproduced locally from the raw dataset using Python and Node.js.
 
-1. **Install Python Dependencies:** Create a virtual environment and install the required analytical and API packages from `script/requirements.txt`.
+1. **Install Python Dependencies:** Create a virtual environment and install the required analytical and API packages from `scripts/requirements.txt`.
    ```bash
    python -m venv .venv
    source .venv/bin/activate  # On Windows PowerShell: .venv\Scripts\Activate.ps1
-   pip install -r script/requirements.txt
+   pip install -r scripts/requirements.txt
    ```
-2. **Run Data Profiling, Cleaning, Transformation & Analysis Scripts:** Execute the three sequential Python scripts from the repository root (`script/` outputs JSON summaries to `script/` when `OUT_JSON`/`OUT_PATH` directory exists—verify output paths or run inside the project root).
+2. **Run Data Profiling, Cleaning, Transformation & Analysis Scripts:** Execute the three sequential Python scripts from the repository root (`scripts/` outputs JSON summaries to `scripts/` when `OUT_JSON`/`OUT_PATH` directory exists—verify output paths or run inside the project root).
    ```bash
-   python script/01_profile_dataset.py
-   python script/02_clean_and_transform.py
-   python script/03_run_analysis.py
+   python scripts/01_profile_dataset.py
+   python scripts/02_clean_and_transform.py
+   python scripts/03_run_analysis.py
    ```
 3. **Start the FastAPI Analytics Backend:** Launch the local API server on port `8000` serving `dataset/hotel_bookings_transformed.csv`.
    ```bash
